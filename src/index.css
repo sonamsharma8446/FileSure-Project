@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ivory: #F5F3EA;
+  --color-forest: #173C35;
+  --color-green: #397A63;
+  --color-lime: #C8F169;
+  --color-lavender: #B9A8D8;
+  --color-card: #FFFEFA;
+  --color-ink: #202820;
+  /* #777D73 from the brief is too faint for small text on ivory, so text uses a darker step. */
+  --color-muted: #5F655C;
+  --color-line: #DEDBCD;
+  --color-warning: #E58A45;
+  --color-critical: #C95E55;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-ivory text-ink font-sans antialiased; }
+section[id] { scroll-margin-top: 4.5rem; }
+:focus-visible { outline: 2px solid var(--color-green); outline-offset: 2px; }
+@utility num { font-variant-numeric: tabular-nums; }
+.display { @apply num font-semibold tracking-tight leading-none; }
+.label { @apply text-xs font-medium text-muted; }
+.rise { animation: rise .5s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
